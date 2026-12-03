@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tony Ogembo | Education Science Portfolio</title>
+
+    <meta name="description"
+          content="Professional portfolio of Tony Ogembo, an Education Science professional, educator, and author.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary: #123c69;
+            --secondary: #1d70a2;
+            --accent: #14d4ce;
+            --light: #f4f8fc;
+            --dark: #172b4d;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Navigation */
+
+        header {
+            background: var(--white);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--dark);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero section */
+
+        .hero {
+            min-height: 90vh;
+            padding: 70px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(135deg, #123c69, #1d70a2);
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(38px, 6vw, 65px);
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #e4edf7;
+        }
+
+        .tagline {
+            color: var(--accent);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-image {
+            width: 320px;
+            height: 380px;
+            border-radius: 20px;
+            border: 5px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* General sections */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 35px;
+            color: var(--primary);
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: var(--accent);
+            margin: 15px auto;
+            border-radius: 5px;
+        }
+
+        /* About */
+
+        .about-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* Skills */
+
+        .skills {
+            background: white;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+            transition: 0.3s;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        /* Education */
+
+        .education-box {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-left: 5px solid var(--accent);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .education-box h3 {
+            color: var(--primary);
+        }
+
+        /* Books */
+
+        .books {
+            background: white;
+        }
+
+        .book-card {
+            text-align: center;
+        }
+
+        .book-card .icon {
+            font-size: 45px;
+        }
+
+        /* Contact */
+
+        .contact {
+            background: var(--primary);
+            color: rgb(216, 207, 207);
+        }
+
+        .contact .section-title h2 {
+            color: rgb(210, 201, 201);
+        }
+
+        .contact .section-title p {
+            color: #155ab5;
+        }
+
+        .contact-details {
+            max-width: 650px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-details p {
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        .contact-details a {
+            color: var(--accent);
+        }
+
+        /* Footer */
+
+        footer {
+            background: #224e7b;
+            color: rgb(223, 220, 229);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Mobile responsiveness */
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 5%;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: rgb(210, 211, 216);
+                flex-direction: column;
+                padding: 25px;
+                gap: 18px;
+                box-shadow: 0 8px 15px rgba(222, 224, 225, 0.1);
+            }
+
+            nav.open {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 60px 5%;
+            }
+
+            .hero-image {
+                width: 230px;
+                height: 270px;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <a href="#home" class="logo">Tony <span>Ogembo</span></a>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#books">Books</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <p class="tagline">Education • Science • Knowledge</p>
+
+            <h1>
+                Hello, I'm <span>Tony Ogembo</span>
+            </h1>
+
+            <p>
+                An Education Science professional passionate about
+                teaching, scientific knowledge, academic development,
+                and inspiring learners to achieve their potential.
+            </p>
+
+            <a href="#about" class="btn btn-primary">
+                Explore My Portfolio
+            </a>
+
+            <a href="Tony Ogembo Resume.pdf"
+               class="btn btn-outline"
+               target="_blank">
+                View My CV
+            </a>
+        </div>
+
+        <!-- Replace this image with your professional photo -->
+        <img src="tonny o.jpeg"
+             alt="Professional photograph of Tony Ogembo"
+             class="hero-image">
+    </section>
+
+    <!-- About -->
+    <section id="about">
+
+        <div class="section-title">
+            <h2>About Me</h2>
+            <p>My professional journey and passion</p>
+        </div>
+
+        <div class="about-content">
+            <p>
+                I am Tony Ogembo, an Education Science professional
+                committed to promoting quality education and lifelong
+                learning. I believe education is a powerful tool for
+                personal growth, innovation, and positive change in society.
+            </p>
+
+            <p>
+                My interests include teaching, science education,
+                academic research, writing, and developing learning
+                materials that make knowledge accessible to students.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="skills">
+
+        <div class="section-title">
+            <h2>Education</h2>
+            <p>My academic background</p>
+        </div>
+
+        <div class="education-box">
+            <h3>Education Science</h3>
+
+            <p>
+                My academic background focuses on education,
+                teaching methodologies, learning development,
+                and the application of scientific knowledge
+                in educational environments.
+            </p>
+
+            <p>
+                <strong>Institution:</strong>
+            
+Bachelor's Degree of Education Science
+            </p>
+
+            <p>
+                <strong>Qualification:</strong>
+                Radiance Group Of Schools
+            </p>
+
+            <p>
+                <strong>Specialization:</strong>
+                physics and mathematics
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+
+        <div class="section-title">
+            <h2>Professional Skills</h2>
+            <p>Knowledge and abilities I bring to education</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>Teaching & Learning</h3>
+                <p>
+                    Supporting effective learning through
+                    clear explanations and learner-centred approaches.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">🔬</div>
+                <h3>Science Education</h3>
+                <p>
+                    Promoting scientific thinking, curiosity,
+                    observation, and practical understanding.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">✍️</div>
+                <h3>Academic Writing</h3>
+                <p>
+                    Writing educational materials, books,
+                    articles, and knowledge-based content.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="icon">💻</div>
+                <h3>Educational Technology</h3>
+                <p>
+                    Using digital tools and technology
+                    to support teaching and learning.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Books and Publications -->
+    <section id="books" class="books">
+
+        <div class="section-title">
+            <h2>My Books & Publications</h2>
+            <p>Explore my written works and publications</p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card book-card">
+                <div class="icon">📖</div>
+
+                <h3>My Written Books</h3>
+
+                <p>
+                    Explore my books, publications,
+                    and other written works.
+                </p>
+
+                <br>
+
+                <a href="https://www.linkedin.com/in/tony-ogembo-623a5024b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-primary">
+                    View My Books
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+
+        <div class="section-title">
+            <h2>Get In Touch</h2>
+            <p>Let's connect and share knowledge</p>
+        </div>
+
+        <div class="contact-details">
+
+            <p>
+                <strong>Name:</strong> Tony Ogembo
+            </p>
+
+            <p>
+                <strong>Phone:</strong>
+                <a href="tel:+254718670841">
+                    0718 670 841
+                </a>
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:tonyogembo3@gmail.com">
+                    tonyogembo3@gmail.com
+                </a>
+            </p>
+
+            <p>
+                <strong>LinkedIn:</strong>
+                <a href="https://www.linkedin.com/in/tony-ogembo-623a5024b"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Visit My LinkedIn Profile
+                </a>
+            </p>
+
+            <br>
+
+            <a href="https://wa.me/254718670841"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn primary">
+    <span style="font-size:20px;">☘</span>
+    WhatsApp Me
+</a>
+
+            <a href="mailto:tonyogembo3@gmail.com"
+               class="btn btn-outline">
+                Send Me an Email
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © <span id="year"></span> Tony Ogembo.
+            Education • Science • Knowledge
+        </p>
+    </footer>
+
+    <script>
+        // Mobile navigation
+        const menuToggle = document.getElementById("menu-toggle");
+        const navLinks = document.getElementById("nav-links");
+
+        menuToggle.addEventListener("click", function () {
+            navLinks.classList.toggle("open");
+
+            const isOpen = navLinks.classList.contains("open");
+
+            menuToggle.textContent = isOpen ? "✕" : "☰";
+            menuToggle.setAttribute("aria-expanded", isOpen);
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+        });
+
+        // Close menu after clicking a navigation link
+        document.querySelectorAll("#nav-links a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navLinks.classList.remove("open");
+                menuToggle.textContent = "☰";
+                menuToggle.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        // Automatically update the year
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
